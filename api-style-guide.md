@@ -1,17 +1,58 @@
 # What is this
 
-This document provides guidelines and best practices for creating API. In current state these are mere guide lines. Once it approved and accepted, it can be turned into API design constructs for validation.
+This document provides guidelines and best practices for creating an API. In current state these are mere guide lines. Once it is approved and accepted, it will be turned into API design constructs for validation.
 
 API Style guide doesn't make or consideration for
 
 1. Implementation stack and recommendation
-2. 
+2. API Management tool capabilities
+3. Cloud/ On-premise hosting decision
 
 # Elements of API Design
 
-This style guide has been resourced from various industry standards and published style guides. Details are of the source that are available in Appendix section for reference. 
+This style guide has been resourced from various industry standards and published style guides. Details are of the source that are available in [Appendix](https://github.com/balajisetty/api-platform/wiki/api-style-guide/#Appendix) section for reference. 
+
+Consistent casing (camel / pascal / delimiter) in API styles play important role from readability aspect. URI is case sensitive if hosted in Unix/Linux based servers. In such cases, using camel/pascal case is error prone for constructing URI. Exception to this will be domain name which is ideally case insensitive. 
+
+For example, 
+
+- Example 1: www.ssga.com/financialAdvisor
+- Example 2: www.ssga.com/FinancialAdvisor
+- Example 3: www.ssga.com/financial%20advisor
+- Example 4: www.ssga.com/financial-advisor
+- Example 5: www.ssga.com/financial_advisor
+
+In above examples,  
+
+1. protocol http/https
+2. domain www.ssga.com 
+
+are case insensitive. However URI financialAdvisor is case sensitive based on hosted servers. Constructing anything in example 1, 2 and 3 is error prone. 
+
+Example 4 uses hyphen for breaking up complex words. Hyphen are treated differently by search engines. In this case word financial-advisor is treated as two different words and indexed/ranked accordingly. Though there are advantages with hyphen, some of API spec descriptors don't support them. For example swagger/OpenAPI doesn't support usage of hyphen in payloads.
+
+Example 5 uses underscore. Though not as pleasing for reading as camel case / hyphen, it server the purpose and widely accepted in industry.
+
+|            | Google | Facebook | Twitter | Paypal | Amazon | Dropbox | Github |
+|------------|--------|----------|---------|--------|--------|---------|--------|
+| Underscore | X      | X        | X       |        |        | X       | X      |
+| Hyphen     | X      |          |         | X      |        |         |        |
+| camelCase  | X      |          |         |        |        |         |        |
+
+Based on above observation, use of underscore across URI and payload is recommended. 
 
 ## URI Composition
+
+URI plays key role in REST based API Design. As per REST principles, URI should represent a resource or collection of resources of same category. Recommended URL template will be 
+
+/v{version}/{namespace/domain}/{resource}/{resource-id}
+
+Let's drill down 
+
+### Version
+
+
+
 ## HTTP Headers
 ## Resource
 ## Resource Collection
