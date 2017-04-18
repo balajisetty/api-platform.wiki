@@ -75,7 +75,13 @@ Every API end point is recommended to start with version detail. To start with m
 
 `/v1.0/`
 
+Version numbers also help to segregate API's. In case of Google, [api explorer](https://developers.google.com/apis-explorer/#p/) is provided to filter all API's by major version number.
+
+What qualifies to be a major version and minor version needs further debate.
+
 ## HTTP Headers
+
+
 ## Resource
 ## Resource Collection
 ## Sub Resource
