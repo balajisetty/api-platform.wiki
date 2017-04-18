@@ -1,4 +1,21 @@
-# What is this
+# Table of contents
+1. [Introduction](#introduction)
+2. [API Design](#design)
+    1. [API Specification](#specs)
+    2. [URI Composition](#composition)
+       1. [Version](#version)
+       2. [Name Space](#domain)
+    3. [HTTP Headers](#headers)
+    4. [Resource](#resource)
+    5. [Resource Collection](#collection)
+    6. [Sub Resource](#subresource)
+    7. [Parameters](#parameters)
+       1. [Path Parameters](#pathparams)
+       2. [Query Parameters](#queryparams)
+    8. [Operations](#operations)
+3. [Appendix](#appendix)
+
+# What is this <a name="introduction"></a>
 
 This document provides guidelines and best practices for creating an API. In current state these are mere guide lines. Once it is approved and accepted, it will be turned into API design constructs for validation.
 
@@ -8,7 +25,7 @@ API Style guide doesn't make or consideration for
 2. API Management tool capabilities
 3. Cloud/ On-premise hosting decision
 
-# Elements of API Design
+# Elements of API Design <a name="design"></a>
 
 This style guide has been resourced from various industry standards and published style guides. Details are of the source that are available in [Appendix](https://github.com/balajisetty/api-platform/wiki/api-style-guide/#Appendix) section for reference. 
 
@@ -41,7 +58,7 @@ Example 5 uses underscore. Though not as pleasing for reading as camel case / hy
 
 Based on above observation, use of underscore across URI and payload is recommended. 
 
-## API Specification Description
+## API Specification Description <a name="specs"></a>
 
 There are multiple API specification standards available. Following one of the standard eliminates guesswork.
 
@@ -53,7 +70,7 @@ There are multiple API specification standards available. Following one of the s
 Of all these, Swagger is recommended API specification standard to be followed. It's supported by most API platforms and management tools. Swagger specification is now part of open source [OpenAPI(OAI)](https://www.openapis.org/) and is backed by industry leaders.
 
 
-## URI Composition
+## URI Composition <a name="composition"></a>
 
 URI plays key role in REST based API Design. As per REST principles, URI should represent a resource or collection of resources of same category. Recommended URL template will be 
 
@@ -61,7 +78,7 @@ URI plays key role in REST based API Design. As per REST principles, URI should 
 
 Let's drill down 
 
-### Version
+### Version <a name="version"></a>
 
 Change in imminent when designing API's. This can be due to change in business model, end user requirement or rarely due to technical limitation. Addressing changes in API at design level by adding version number consistently will speak of agility. Making API's backward compatible is highly recommended to ensure seamless working of application consuming API's. 
 
@@ -79,14 +96,16 @@ Version numbers also help to segregate API's. In case of Google, [api explorer](
 
 What qualifies to be a major version and minor version needs further debate.
 
-## HTTP Headers
+### Name Space / Domain <a name="domain"></a>
+
+## HTTP Headers <a name="headers"></a>
 
 
-## Resource
-## Resource Collection
-## Sub Resource
-## Parameters
-### Path Parameters
-### Query Parameters
-## Operations (Non Resource Model)
-## Appendix 
+## Resource <a name="resource"></a>
+## Resource Collection <a name="collection"></a>
+## Sub Resource <a name="subresource"></a>
+## Parameters <a name="parameters"></a>
+### Path Parameters <a name="pathparams"></a>
+### Query Parameters <a name="queryparams"></a>
+## Operations (Non Resource Model) <a name="operations"></a>
+# Appendix <a name="appendix"></a>
