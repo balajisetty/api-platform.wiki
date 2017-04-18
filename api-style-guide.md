@@ -98,9 +98,20 @@ What qualifies to be a major version and minor version needs further debate.
 
 ### Name Space / Domain <a name="domain"></a>
 
-Adding namespace helps to segregate API endpoints by business domains. This also represent first noun in URI. Namespace are typically take singular form. 
+Adding namespace helps to segregate API endpoints by business domains. This also represent first noun in URI. Namespace can take both singular or plural form. 
+
+**URI Template**
+
+`/v{version}/{namespace/domain}/`
+
+**example**
+
+`/v1.0/products/`
+
+`/v1.0/performance/`
 
 ## HTTP Headers <a name="headers"></a>
+
 
 ## Resource <a name="resource"></a>
 ## Resource Collection <a name="collection"></a>
