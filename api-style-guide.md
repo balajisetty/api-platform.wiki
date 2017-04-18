@@ -19,7 +19,7 @@
 
 This document provides guidelines and best practices for creating an API. In current state these are mere guide lines. Once it is approved and accepted, it will be turned into API design constructs for validation.
 
-API Style guide doesn't make or consideration for
+API Style guide doesn't depend on
 
 1. Implementation stack and recommendation
 2. API Management tool capabilities
@@ -98,8 +98,9 @@ What qualifies to be a major version and minor version needs further debate.
 
 ### Name Space / Domain <a name="domain"></a>
 
-## HTTP Headers <a name="headers"></a>
+Adding namespace helps to segregate API endpoints by business domains. This also represent first noun in URI. Namespace are typically take singular form. 
 
+## HTTP Headers <a name="headers"></a>
 
 ## Resource <a name="resource"></a>
 ## Resource Collection <a name="collection"></a>
