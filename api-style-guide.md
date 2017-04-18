@@ -41,6 +41,18 @@ Example 5 uses underscore. Though not as pleasing for reading as camel case / hy
 
 Based on above observation, use of underscore across URI and payload is recommended. 
 
+## API Specification Description
+
+There are multiple API specification standards available. Following one of the standard eliminates guesswork.
+
+- Swagger / OpenAPI (OAI)
+- API Blueprint
+- RAML
+- OData
+
+Of all these, Swagger is recommended API specification standard to be followed. It's supported by most API platforms and management tools. Swagger specification is now part of open source [OpenAPI(OAI)](https://www.openapis.org/) and is backed by industry leaders.
+
+
 ## URI Composition
 
 URI plays key role in REST based API Design. As per REST principles, URI should represent a resource or collection of resources of same category. Recommended URL template will be 
@@ -51,7 +63,17 @@ Let's drill down
 
 ### Version
 
+Change in imminent when designing API's. This can be due to change in business model, end user requirement or rarely due to technical limitation. Addressing changes in API at design level by adding version number consistently will speak of agility. Making API's backward compatible is highly recommended to ensure seamless working of application consuming API's. 
 
+Every API end point is recommended to start with version detail. To start with major version and minor version if required.
+
+**URI Template**
+
+`/v{major_version}.{minor_version}/...`
+
+**example**
+
+`/v1.0/`
 
 ## HTTP Headers
 ## Resource
