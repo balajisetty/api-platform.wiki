@@ -2,13 +2,14 @@
 - [Introduction](#introduction)
 - [API Design](#design)
     - [API Specification](#specs)
+    - [Security](#security)
+    - [HTTP Headers](#headers)
     - [URI Composition](#composition)
        - [Version](#version)
        - [Name Space](#domain)
-    - [HTTP Headers](#headers)
-    - [Resource](#resource)
-    - [Resource Collection](#collection)
-    - [Sub Resource](#subresource)
+       - [Resource](#resource)
+       - [Resource Collection](#collection)
+       - [Sub Resource](#subresource)
     - [Parameters](#parameters)
        - [Path Parameters](#pathparams)
        - [Query Parameters](#queryparams)
@@ -69,6 +70,32 @@ There are multiple API specification standards available. Following one of the s
 
 Of all these, Swagger is recommended API specification standard to be followed. It's supported by most API platforms and management tools. Swagger specification is now part of open source [OpenAPI(OAI)](https://www.openapis.org/) and is backed by industry leaders.
 
+## Security <a name="security"></a>
+## HTTP Headers <a name="headers"></a>
+
+HTTP headers are typically used for sending metadata about payload. For performance and compatibility reasons, few standard HTTP headers are recommended.
+
+**Compression** : All service responses should support standard compression as per HTTP spec. Service should intercept 'Accept-Encoding' in request and include 'Content-Encoding' in response. 
+
+Request headers for compression
+`Accept-Encoding: gzip, deflate`
+
+Response headers for compression
+`Content-Encoding: gzip,deflate`
+
+**Caching** : Services should support _ETag_ as standard header in response as validation token (message digest of actual response) to denote last time when resource was modified. In addition to these response header, it should accept _if-Match_ and _If-None-Match_ header in request where cache is supported. HTTP status code 304 should be returned for unmodified resource. In case cache is not supported for specific resource, following headers to be included instead of _ETag_.
+
+`Cache-Control: private; max-age=0; no-cache; no-store`
+
+**CORS** : Services must support CORS header by returning `Access-Control-Allow-Origin:**`. 
+
+**Custom Headers** : All SSGA custom headers will have under following namespace. 
+
+_COM.SSGA.BAPI._ It's strongly recommended to include following custom headers.
+
+`COM.SSGA.BAPI.ENV: PROD // Response heard to identify environment serving the request.`
+
+`COM.SSGA.BAPI.MASKED: {“elements”:[“ssn”]} // Response hearder to identify environment serving the request.`
 
 ## URI Composition <a name="composition"></a>
 
@@ -110,12 +137,31 @@ Adding namespace helps to segregate API endpoints by business domains. This also
 
 `/v1.0/performance/`
 
-## HTTP Headers <a name="headers"></a>
+### Resource <a name="resource"></a>
+
+Resource should be of noun form and ideally should be second noun in URI template. It's best expressed in plural form and gives clean Segway in case of collection resource. Secondary or sub-namespace should be avoided. 
+
+**URI Template**
+
+`/v{version}/{namespace/domain}/{resource}`
+
+**example**
+
+`/v1.0/performance/funds`
+
+Above example should return performance return of all funds. In case of specific fund, include resource identifier after resource. 
+
+**URI Template**
+
+`/v{version}/{namespace/domain}/{resource}/{resource_id}`
+
+**example**
+
+`/v1.0/performance/funds/spy`
 
 
-## Resource <a name="resource"></a>
-## Resource Collection <a name="collection"></a>
-## Sub Resource <a name="subresource"></a>
+### Resource Collection <a name="collection"></a>
+### Sub Resource <a name="subresource"></a>
 ## Parameters <a name="parameters"></a>
 ### Path Parameters <a name="pathparams"></a>
 ### Query Parameters <a name="queryparams"></a>
