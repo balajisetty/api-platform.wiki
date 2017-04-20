@@ -159,6 +159,32 @@ Above example should return performance return of all funds. In case of specific
 
 `/v1.0/performance/funds/spy`
 
+For creating a resource, POST HTTP method should be used. Resource attributes should be sent in a POST payload. For example, to create a trade
+
+```
+POST /v1.0/tsi/trade
+{
+}
+
+```
+
+For updating a resource, PATCH HTTP method can be used. This is not an idempotent operation as resource is modified partially.
+
+```
+PATCH /v1.0/tsi/trade/td-1234
+{
+}
+```
+
+In case entire resource is updated with all attributes of resource, PUT should be used. PUT method is idempotent operation. Payload of PUT request should be in parity with GET method response.
+
+```
+PUT /v1.0/tsi/trade/td-1234
+{
+}
+```
+
+
 
 ### Resource Collection <a name="collection"></a>
 ### Sub Resource <a name="subresource"></a>
