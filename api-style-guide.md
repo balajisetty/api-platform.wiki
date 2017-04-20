@@ -287,12 +287,33 @@ Parameters can be sent as part of path, query, header or in payload itself. Thes
 
 Sending parameters in payload is only recommended for resource creation using method POST or replacing resource using method PUT. In rest of cases, it should be in query/path parameter. 
 
-Parameters can also be sent in header but is not considered as best practice. Very few fit the bill of sending parameters in header like sending token in Authorize header. << Need more justification >>
+Parameters can also be sent in header but is not considered as best practice. Very few fit the bill of sending parameters in header like sending token in Authorize header. _Need more justification_
 
 ### Path Parameters <a name="pathparams"></a>
 
+These are typically used to identify resource. They also carry advantage of ability to cache payload. Thumb rule is a resource should identified completely by path without any query parameters. Resource identification approach needs to be revisited if a resource needs the help of query parameters to identify.
 
+:) Exceptions are always there !!!
 
 ### Query Parameters <a name="queryparams"></a>
+
+Query parameters represent modifiers for given resource along with partial answers / filters. In case the objective is to mask relation between resources and make room for future changes, query is more preferred.
+
 ## Operations (Non Resource Model) <a name="operations"></a>
+
+Every opportunity should be used to promote an entity with an unique identifier to Resource. This is based on entity and domain based design model. At same time, not every business scenario falls into resource representation. Examples and best practices are described in below link. 
+
+[operation](https://github.com/paypal/api-standards/blob/master/api-style-guide.md#complex-operation)
+
 # Appendix <a name="appendix"></a>
+
+Some of these publicly available style guides were studied in addition to experience for creating this style guide. 
+- [Paypal](https://github.com/paypal/api-standards/blob/master/api-style-guide.md)
+- [Cloud Foundary](https://github.com/cloudfoundry/cc-api-v3-style-guide)
+- [Cisco](https://github.com/CiscoDevNet/api-design-guide)
+- [Google](https://cloud.google.com/apis/design/)
+- [Haufe-Lexware](https://github.com/Haufe-Lexware/api-style-guide)
+- [Heroku](https://geemus.gitbooks.io/http-api-design/content/en/index.html)
+- [WhiteHouse](https://github.com/WhiteHouse/api-standards)
+- [Microsoft API Style guide](https://github.com/microsoft/api-guidelines)
+- [API-Explorer](https://developers.google.com/apis-explorer/#p/)
