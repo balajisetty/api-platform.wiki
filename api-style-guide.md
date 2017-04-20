@@ -184,9 +184,40 @@ PUT /v1.0/tsi/trade/td-1234
 }
 ```
 
-
-
 ### Resource Collection <a name="collection"></a>
+Resource collection should be used to serve the request without any specific identifier for resource. This paradigm will be applicable for most cases except security constraints. For example, resource collection can't be used for clients API or trades. 
+
+When more than one resource returned, it's recommended to wrap in collection response template. Resources will be wrapped in <resource> label. For examples for funds, it will be wrapped in 
+
+```
+funds: [ 
+ {
+  // Fund 1 information
+ }
+ {
+  // Fund 2 information
+ }
+]
+``` 
+There are two options to sending pagination information (metadata). First option is to send through response headers and other option is add it to message body.
+
+In case of first option, total items, items per page and hyper links to first, next, prev and final are sent in response headers. Though there is a [RFC-5988](https://tools.ietf.org/html/rfc5988) pending, it is yet to be standardized.
+
+```
+COM.SSGA.BAPI.Pagination-Per-Page: 20
+COM.SSGA.BAPI.Pagination-Current-Page: 14
+COM.SSGA.BAPI.Pagination-Total-Pages: 20
+COM.SSGA.BAPI.Pagination-Total-Entries: 400
+
+Link: <https://api.ssga.com/v1.0/product/funds/?page=15>; rel="next",
+      <https://api.ssga.com/v1.0/product/funds/?page=20>; rel="last",
+      <https://api.ssga.com/v1.0/product/funds/?page=1>; rel="first",
+      <https://api.ssga.com/v1.0/product/funds/?page=13>; rel="prev"
+```
+
+SPDY/2 based HTTP/2 protocol has strong support for using links in header to help web clients pre-fetch content along with [server-push](https://blog.cloudflare.com/announcing-support-for-http-2-server-push-2/) model. In its current form, it has very poor adoption except for few like [Github](https://developer.github.com/guides/traversing-with-pagination/)
+
+
 ### Sub Resource <a name="subresource"></a>
 ## Parameters <a name="parameters"></a>
 ### Path Parameters <a name="pathparams"></a>
