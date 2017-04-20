@@ -199,6 +199,9 @@ funds: [
  }
 ]
 ``` 
+
+**Pagination**
+
 There are two options to sending pagination information (metadata). First option is to send through response headers and other option is add it to message body.
 
 In case of first option, total items, items per page and hyper links to first, next, prev and final are sent in response headers. Though there is a [RFC-5988](https://tools.ietf.org/html/rfc5988) pending, it is yet to be standardized.
@@ -215,12 +218,81 @@ Link: <https://api.ssga.com/v1.0/product/funds/?page=15>; rel="next",
       <https://api.ssga.com/v1.0/product/funds/?page=13>; rel="prev"
 ```
 
-SPDY/2 based HTTP/2 protocol has strong support for using links in header to help web clients pre-fetch content along with [server-push](https://blog.cloudflare.com/announcing-support-for-http-2-server-push-2/) model. In its current form, it has very poor adoption except for few like [Github](https://developer.github.com/guides/traversing-with-pagination/)
+SPDY/2 based HTTP/2 protocol has strong support for using links in header to help web clients pre-fetch content along with [server-push](https://blog.cloudflare.com/announcing-support-for-http-2-server-push-2/) model. In its current form, it has very poor adoption except from few like [Github](https://developer.github.com/guides/traversing-with-pagination/)
 
+Second option is to send pagination data as part of collection resource by adding few standard elements
+
+```
+{
+  "total_items": 0,
+  "total_pages": 0,
+   "funds": [
+     {
+        // Fund 1
+     } 
+     {
+        // Fund 2
+     }
+    ]
+    "links": [
+      {
+        "href":"https://api.ssga.com/v1.0/product/funds/?page=1"
+         "rel":"first_page"
+         "method": "GET"    
+      }
+      {
+        "href":"https://api.ssga.com/v1.0/product/funds/?page=20"
+         "rel":"last_page"
+         "method": "GET"    
+      }
+     ]
+}
+```
+
+Links should be provided with `rel` of `next`, `previous`, `first`, `last` by standard. These are standard but not limited other cases. `page_size` a query parameter should be used change the number of resources returned for each page. By default it's set to 20. 
+
+There is no conclusive recommendation on pagination option to be adopted. 
+
+**Sorting**
+
+Sorting of resources can be done by sending query parameters. `sort_by` should be used to sort by specific element (not complex model) and `sort_order` should take `asc` or `dsc` values.
 
 ### Sub Resource <a name="subresource"></a>
+
+In case resource is complex and carry huge payload, it's in best interest of consumer and provider to access partial resource. As a best practice partial resource should be limited to first level of breaking. 
+
+**URI Template**
+
+`/v{version}/{namespace/domain}/{resource}/{resource_id}/{sub_resource}`
+
+**example**
+
+`/v1.0/client/investment_programs/ip02111/mandates`
+
+In above example, mandate is sub resource for given investment program. In case relation between sub resource and resource is one to many, a sub resource should be specified for specific one.
+
+**URI Template**
+
+`/v{version}/{namespace/domain}/{resource}/{resource_id}/{sub_resource}/{sub_resource_id}`
+
+**example**
+
+`/v1.0/client/investment_programs/ip02111/mandates/m100sum`
+
+Though it's possible to use {resource_id}/{sub_resource_id}, it creates conflict in interpretation of these implicit id's and should be avoided.
+
 ## Parameters <a name="parameters"></a>
+
+Parameters can be sent as part of path, query, header or in payload itself. These are few guide lines based on best practices followed by success leader in API space. 
+
+Sending parameters in payload is only recommended for resource creation using method POST or replacing resource using method PUT. In rest of cases, it should be in query/path parameter. 
+
+Parameters can also be sent in header but is not considered as best practice. Very few fit the bill of sending parameters in header like sending token in Authorize header. << Need more justification >>
+
 ### Path Parameters <a name="pathparams"></a>
+
+
+
 ### Query Parameters <a name="queryparams"></a>
 ## Operations (Non Resource Model) <a name="operations"></a>
 # Appendix <a name="appendix"></a>
