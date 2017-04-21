@@ -1,5 +1,6 @@
 # Table of contents
 - [Introduction](#introduction)
+- [Importance](#introduction_why)
 - [API Design](#design)
     - [API Specification](#specs)
     - [Security](#security)
@@ -14,6 +15,7 @@
        - [Path Parameters](#pathparams)
        - [Query Parameters](#queryparams)
     - [Operations](#operations)
+    - [Error Handling](#error)
 - [Appendix](#appendix)
 
 # What is this <a name="introduction"></a>
@@ -25,6 +27,8 @@ API Style guide doesn't depend on
 1. Implementation stack and recommendation
 2. API Management tool capabilities
 3. Cloud/ On-premise hosting decision
+
+# Why is it important <a name="introduction_why"></a>
 
 # Elements of API Design <a name="design"></a>
 
@@ -304,6 +308,26 @@ Query parameters represent modifiers for given resource along with partial answe
 Every opportunity should be used to promote an entity with an unique identifier to Resource. This is based on entity and domain based design model. At same time, not every business scenario falls into resource representation. Examples and best practices are described in below link. 
 
 [operation](https://github.com/paypal/api-standards/blob/master/api-style-guide.md#complex-operation)
+
+## Error Handling <a name="error"></a>
+
+HTTP provides rich set of error codes. Most of error scenarios can be covered using status codes. Creating custom error code creation should be avoided. Details of error description should be sent in payload.
+
+Some of common error generating scenarios are
+
+- Insufficient entitlements
+
+- Bad Request 
+  - Insufficient parameters for creation of resource
+  - Error in validation of parameters
+  - Invalid filter parameters
+
+- Resource Not found
+  - Partial response
+  - 
+
+
+
 
 # Appendix <a name="appendix"></a>
 
