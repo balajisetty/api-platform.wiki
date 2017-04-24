@@ -15,7 +15,7 @@
        - [Path Parameters](#pathparams)
        - [Query Parameters](#queryparams)
     - [Operations](#operations)
-    - [Error Handling](#error)
+    - [Error Status Codes](#error)
 - [Appendix](#appendix)
 
 # What is this <a name="introduction"></a>
@@ -309,7 +309,7 @@ Every opportunity should be used to promote an entity with an unique identifier 
 
 [operation](https://github.com/paypal/api-standards/blob/master/api-style-guide.md#complex-operation)
 
-## Error Handling <a name="error"></a>
+## Error Status Codes <a name="error"></a>
 
 HTTP provides rich set of error codes. Most of error scenarios can be covered using status codes. Creating custom error code creation should be avoided. Details of error description should be sent in payload.
 
@@ -317,16 +317,57 @@ Some of common error generating scenarios are
 
 - Insufficient entitlements
 
+| Status Code | Description              | Verbs     |
+|-------------|--------------------------|-----------|
+| 401         | Un authenticated because Authorize header is missing | GET, POST, PUT, PATCH |
+| 403         | Not enough permission to perform the operation | GET, POST, PUT, PATCH |
+
 - Bad Request 
   - Insufficient parameters for creation of resource
   - Error in validation of parameters
   - Invalid filter parameters
 
+| Status Code | Description              | Verbs     |
+|-------------|--------------------------|-----------|
+| 400         | Should be returned for invalid parameters or bad requests | GET, POST, PUT, PATCH |
+
+
+
 - Resource Not found
   - Partial response
   - 
 
+Along with returning correct HTTP status code, it's also recommended to return error payload with further details.
 
+```
+{
+  "status": 400,
+  "code": 123455,
+  "type": "Invalid Request",
+  "description": "The request body is not valid.",
+  "errors": [
+    {
+      "parameter": "page_size",
+      "messages": [
+	    "Value can not be more than 100",
+	    "Names may not contain numbers"
+      ]
+    },
+    {
+      "parameter": "sort_order",
+      "messages": [
+        "Options should be either desc or asc"
+      ]
+    }
+    {
+      "request": "trade",
+      "messages": [
+        "Missing parameter ..."
+      ]
+    }
+  ]
+}
+```
 
 
 # Appendix <a name="appendix"></a>
