@@ -28,13 +28,15 @@ API Style guide doesn't depend on
 2. API Management tool capabilities
 3. Cloud/ On-premise hosting decision
 
+This style guide has been sourced from various industry standards and published style guides. Details of source standards are available in [Appendix](https://github.com/balajisetty/api-platform/wiki/api-style-guide/#Appendix) section for reference.
+
 # Why is it important <a name="introduction_why"></a>
+
+TBD
 
 # Elements of API Design <a name="design"></a>
 
-This style guide has been resourced from various industry standards and published style guides. Details are of the source that are available in [Appendix](https://github.com/balajisetty/api-platform/wiki/api-style-guide/#Appendix) section for reference. 
-
-Consistent casing (camel / pascal / delimiter) in API styles play important role from readability aspect. URI is case sensitive if hosted in Unix/Linux based servers. In such cases, using camel/pascal case is error prone for constructing URI. Exception to this will be domain name which is ideally case insensitive. 
+Consistent casing (camel / pascal / delimiter) in API styles play important role from readability aspect. URI that's used for accessing API is case sensitive based on type of server hosting. Unix/Linux based servers makes it case sebnsitive. In such cases, using camel/pascal case is error prone for constructing URI. Exception to this will be domain name which is ideally case insensitive.
 
 For example, 
 
@@ -49,7 +51,7 @@ In above examples,
 1. protocol http/https
 2. domain www.ssga.com 
 
-are case insensitive. However URI financialAdvisor is case sensitive based on hosted servers. Constructing anything in example 1, 2 and 3 is error prone. 
+are case insensitive. However URI financialAdvisor is case sensitive based on hosted servers. Constructing anything in example 1, 2 and 3 is error prone.
 
 Example 4 uses hyphen for breaking up complex words. Hyphen are treated differently by search engines. In this case word financial-advisor is treated as two different words and indexed/ranked accordingly. Though there are advantages with hyphen, some of API spec descriptors don't support them. For example swagger/OpenAPI doesn't support usage of hyphen in payloads.
 
@@ -61,11 +63,11 @@ Example 5 uses underscore. Though not as pleasing for reading as camel case / hy
 | Hyphen     | X      |          |         | X      |        |         |        |
 | camelCase  | X      |          |         |        |        |         |        |
 
-Based on above observation, use of underscore across URI and payload is recommended. 
+Based on above observation, use of underscore across URI and payload is recommended.
 
 ## API Specification Description <a name="specs"></a>
 
-There are multiple API specification standards available. Following one of the standard eliminates guesswork.
+There are multiple API specification standards available. Following a standard will eliminates guesswork and can be processed programmatically.
 
 - Swagger / OpenAPI (OAI)
 - API Blueprint
@@ -75,11 +77,14 @@ There are multiple API specification standards available. Following one of the s
 Of all these, Swagger is recommended API specification standard to be followed. It's supported by most API platforms and management tools. Swagger specification is now part of open source [OpenAPI(OAI)](https://www.openapis.org/) and is backed by industry leaders.
 
 ## Security <a name="security"></a>
+
+TBD
+
 ## HTTP Headers <a name="headers"></a>
 
 HTTP headers are typically used for sending metadata about payload. For performance and compatibility reasons, few standard HTTP headers are recommended.
 
-**Compression** : All service responses should support standard compression as per HTTP spec. Service should intercept 'Accept-Encoding' in request and include 'Content-Encoding' in response. 
+**Compression** : All service responses should support standard compression as per HTTP spec. Service should intercept 'Accept-Encoding' in request and include 'Content-Encoding' in response.
 
 Request headers for compression
 `Accept-Encoding: gzip, deflate`
@@ -93,27 +98,27 @@ Response headers for compression
 
 **CORS** : Services must support CORS header by returning `Access-Control-Allow-Origin:**`. 
 
-**Custom Headers** : All SSGA custom headers will have under following namespace. 
+**Custom Headers** : All SSGA custom headers should have following namespace. 
 
 _COM.SSGA.BAPI._ It's strongly recommended to include following custom headers.
 
-`COM.SSGA.BAPI.ENV: PROD // Response heard to identify environment serving the request.`
+`COM.SSGA.BAPI.ENV: PROD // Response header to identify environment serving the request.`
 
-`COM.SSGA.BAPI.MASKED: {“elements”:[“ssn”]} // Response hearder to identify environment serving the request.`
+`COM.SSGA.BAPI.MASKED: {“elements”:[“ssn”]} // Response header to identify PII elements that will be masked.`
 
 ## URI Composition <a name="composition"></a>
 
-URI plays key role in REST based API Design. As per REST principles, URI should represent a resource or collection of resources of same category. Recommended URL template will be 
+URI plays key role in REST based API Design. As per REST principles, URI should represent a resource or collection of resources in same category. Recommended URL template will be
 
-/v{version}/{namespace/domain}/{resource}/{resource-id}
+`/v{version}/{namespace/domain}/{resource}/{resource-id}`
 
-Let's drill down 
+Let's drill down... 
 
 ### Version <a name="version"></a>
 
-Change in imminent when designing API's. This can be due to change in business model, end user requirement or rarely due to technical limitation. Addressing changes in API at design level by adding version number consistently will speak of agility. Making API's backward compatible is highly recommended to ensure seamless working of application consuming API's. 
+Change is imminent when designing API's. This can be due to change in business model, end user requirement or rarely due to technical limitation. Addressing changes in API at design level by adding version number consistently will speak of agility. Making API's backward compatible is highly recommended to ensure seamless working of application consuming API's.
 
-Every API end point is recommended to start with version detail. To start with major version and minor version if required.
+Every API end point is recommended to start with version detail. Start with major version and add minor version if required.
 
 **URI Template**
 
@@ -123,13 +128,13 @@ Every API end point is recommended to start with version detail. To start with m
 
 `/v1.0/`
 
-Version numbers also help to segregate API's. In case of Google, [api explorer](https://developers.google.com/apis-explorer/#p/) is provided to filter all API's by major version number.
+Version numbers also helps to segregate API's. In case of Google, [api explorer](https://developers.google.com/apis-explorer/#p/) is provided to filter all API's by major version number.
 
 What qualifies to be a major version and minor version needs further debate.
 
 ### Name Space / Domain <a name="domain"></a>
 
-Adding namespace helps to segregate API endpoints by business domains. This also represent first noun in URI. Namespace can take both singular or plural form. 
+Adding namespace helps to segregate API endpoints by business domains. This also represent first noun in URI. Namespace can take both singular or plural form.
 
 **URI Template**
 
@@ -143,7 +148,7 @@ Adding namespace helps to segregate API endpoints by business domains. This also
 
 ### Resource <a name="resource"></a>
 
-Resource should be of noun form and ideally should be second noun in URI template. It's best expressed in plural form and gives clean Segway in case of collection resource. Secondary or sub-namespace should be avoided. 
+Resource should be in noun form and ideally should be second noun in URI template. It's best expressed in plural form and gives clean segway for resource collection. Secondary or sub-namespace should be avoided.
 
 **URI Template**
 
@@ -153,7 +158,7 @@ Resource should be of noun form and ideally should be second noun in URI templat
 
 `/v1.0/performance/funds`
 
-Above example should return performance return of all funds. In case of specific fund, include resource identifier after resource. 
+Above example should return performance return of all funds. In case of specific fund, include resource identifier after resource.
 
 **URI Template**
 
@@ -172,7 +177,7 @@ POST /v1.0/tsi/trade
 
 ```
 
-For updating a resource, PATCH HTTP method can be used. This is not an idempotent operation as resource is modified partially.
+For updating a resource, PATCH HTTP method should be used. This is not an idempotent operation as resource is modified partially.
 
 ```
 PATCH /v1.0/tsi/trade/td-1234
@@ -189,9 +194,9 @@ PUT /v1.0/tsi/trade/td-1234
 ```
 
 ### Resource Collection <a name="collection"></a>
-Resource collection should be used to serve the request without any specific identifier for resource. This paradigm will be applicable for most cases except security constraints. For example, resource collection can't be used for clients API or trades. 
+Resource collection should be used to serve the request without any specific identifier for resource. This paradigm will be applicable for most cases except incases of resources that are subjected to security constraints. For example, resource collection can't be used for clients API or trades.
 
-When more than one resource returned, it's recommended to wrap in collection response template. Resources will be wrapped in <resource> label. For examples for funds, it will be wrapped in 
+When more than one resource is returned, it's recommended to wrap in collection response template. Resources will be wrapped in  label. For examples for funds, it will be wrapped in
 
 ```
 funds: [ 
@@ -208,7 +213,7 @@ funds: [
 
 There are two options to sending pagination information (metadata). First option is to send through response headers and other option is add it to message body.
 
-In case of first option, total items, items per page and hyper links to first, next, prev and final are sent in response headers. Though there is a [RFC-5988](https://tools.ietf.org/html/rfc5988) pending, it is yet to be standardized.
+In case of first option, total items, items per page and hyper links to first, next, prev and final are sent in response headers. Though there is a [RFC-5988](https://tools.ietf.org/html/rfc5988)  pending, it is yet to be standardized.
 
 ```
 COM.SSGA.BAPI.Pagination-Per-Page: 20
@@ -263,7 +268,7 @@ Sorting of resources can be done by sending query parameters. `sort_by` should b
 
 ### Sub Resource <a name="subresource"></a>
 
-In case resource is complex and carry huge payload, it's in best interest of consumer and provider to access partial resource. As a best practice partial resource should be limited to first level of breaking. 
+In case resource is complex and carry huge payload, it's in best interest of consumer and provider to access partial resource. As a best practice partial resource should be limited to first level of breaking.
 
 **URI Template**
 
@@ -287,33 +292,33 @@ Though it's possible to use {resource_id}/{sub_resource_id}, it creates conflict
 
 ## Parameters <a name="parameters"></a>
 
-Parameters can be sent as part of path, query, header or in payload itself. These are few guide lines based on best practices followed by success leader in API space. 
+Parameters can be sent as part of path, query, header or in payload itself. These are few guide lines based on best practices followed by successful leaders in API space.
 
-Sending parameters in payload is only recommended for resource creation using method POST or replacing resource using method PUT. In rest of cases, it should be in query/path parameter. 
+Sending parameters in payload is only recommended for resource creation using method POST or replacing resource using method PUT. In rest of cases, it should be in query/path parameter.
 
-Parameters can also be sent in header but is not considered as best practice. Very few fit the bill of sending parameters in header like sending token in Authorize header. _Need more justification_
+Parameters can also be sent in header but is not considered as best practice. Very few cases fit the bill of sending parameters in header like sending token in Authorize header. _TBD: Need more justification_
 
 ### Path Parameters <a name="pathparams"></a>
 
-These are typically used to identify resource. They also carry advantage of ability to cache payload. Thumb rule is a resource should identified completely by path without any query parameters. Resource identification approach needs to be revisited if a resource needs the help of query parameters to identify.
+These are typically used to identify the resource. They also carry advantage of ability to cache payload. Thumb rule is a resource should be identified completely by path without any query parameters. Resource identification approach needs to be revisited if a resource needs the help of query parameters to identify.
 
 :) Exceptions are always there !!!
 
 ### Query Parameters <a name="queryparams"></a>
 
-Query parameters represent modifiers for given resource along with partial answers / filters. In case the objective is to mask relation between resources and make room for future changes, query is more preferred.
+Query parameters represent modifiers for given resource along with partial answers / filters. In case the objective is to mask relation among resources and make room for future changes, query is more preferred.
 
 ## Operations (Non Resource Model) <a name="operations"></a>
 
-Every opportunity should be used to promote an entity with an unique identifier to Resource. This is based on entity and domain based design model. At same time, not every business scenario falls into resource representation. Examples and best practices are described in below link. 
+Every opportunity should be used to promote an entity with an unique identifier to Resource. This is based on entity and domain based design model. At same time, not every business scenario falls into resource representation. Examples and best practices are described in below link.
 
 [operation](https://github.com/paypal/api-standards/blob/master/api-style-guide.md#complex-operation)
 
 ## Error Status Codes <a name="error"></a>
 
-HTTP provides rich set of error codes. Most of error scenarios can be covered using status codes. Creating custom error code creation should be avoided. Details of error description should be sent in payload.
+HTTP provides rich set of error codes. Most of error scenarios can be covered using status codes. Creating custom error code creation should be avoided. Details of error description should also be sent in payload.
 
-Some of common error generating scenarios are
+Few common error generating scenarios are
 
 - Insufficient entitlements
 
@@ -335,7 +340,6 @@ Some of common error generating scenarios are
 
 - Resource Not found
   - Partial response
-  - 
 
 Along with returning correct HTTP status code, it's also recommended to return error payload with further details.
 
